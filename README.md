@@ -65,3 +65,28 @@ The TV artwork is 37.6 MB and the iOS artwork is 82.3 MB, within the existing
 dimension of 1024 pixels; attribution records retain original hashes and record
 the actual derivative hash and resize. Full-resolution originals remain in the
 app asset catalog. Existing published asset IDs retain their original bytes.
+
+
+## Authenticated weekly releases
+
+New compatible Mather builds use `memory-gallery/release.json` and `ios/release.json`.
+These small Ed25519-signed descriptors identify the exact manifest bytes and a full
+immutable Git commit. The app pins the publisher public key; changing this repository's
+copy of that key does not change the app's trust. Raw manifests remain available for
+legacy builds. Updating either feed still requires a monotonically higher content version.
+
+1. Edit and validate content in a branch; review facts, child suitability and artwork rights.
+2. Commit the candidate content and push its branch. Record its full 40-character commit SHA.
+3. On the owner's signing machine, use `scripts/sign_content_release.py` from the Mather app
+   repository with `sign --private-key PRIVATE_KEY_PATH --key-id content-2026-12
+   --feed memory-gallery --commit FULL_COMMIT --manifest memory-gallery/pack.json
+   --output memory-gallery/release.json`. Use `--feed ios-learning`, `ios/catalog.json`,
+   and `ios/release.json` for iOS. Never put the private key in Git, Actions, PRs or logs.
+4. Run both content validators and `python3 scripts/validate_releases.py`. Commit the signed
+   descriptor and obtain an independent approving review and passing checks before merging.
+5. Preserve all published commit objects and tags. Roll back by publishing the earlier
+   content with a new, higher version and a newly signed descriptor.
+
+The private signing key is owner-only and kept outside GitHub. Keep an encrypted offline
+backup. Key rotation or revocation requires a reviewed app update. Signatures authenticate
+publication; editorial, licensing and age-suitability review remain necessary.
