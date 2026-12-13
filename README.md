@@ -83,7 +83,7 @@ legacy builds. Updating either feed still requires a monotonically higher conten
    --output memory-gallery/release.json`. Use `--feed ios-learning`, `ios/catalog.json`,
    and `ios/release.json` for iOS. Never put the private key in Git, Actions, PRs or logs.
 4. Run both content validators and `python3 scripts/validate_releases.py`. Commit the signed
-   descriptor and obtain an independent approving review and passing checks before merging.
+   descriptor, review the diff and validation evidence as sole maintainer, and require passing checks before merging.
 5. Preserve all published commit objects and tags. Roll back by publishing the earlier
    content with a new, higher version and a newly signed descriptor.
 
